@@ -1,0 +1,57 @@
+❓ Why use async here?
+
+👉 Answer:
+
+External API calls are I/O-bound, so using async allows concurrent execution and reduces total response time.
+
+❓ Why Redis?
+
+👉 Answer:
+
+To cache responses and avoid repeated external API calls, improving latency and reducing load.
+
+❓ What is a circuit breaker?
+
+👉 Answer:
+
+It prevents repeated calls to failing services by temporarily blocking them after a threshold of failures.
+
+❓ Difference between sync vs async?
+
+👉 Answer:
+
+Sync blocks execution, while async allows multiple I/O tasks to run concurrently, improving performance.
+
+Without Docker:
+    YOU start FastAPI manually
+
+With Docker:
+    Docker starts FastAPI for you.
+	
+❓ “Do you need frontend for JWT?”
+
+👉 Answer:
+
+“No, JWT authentication is implemented at the backend level. 
+Frontend is just a client that consumes the authentication API. 
+I tested authentication flows using Swagger and Postman.”
+
+########################################################################
+# Issues faced:
+------------------------------------------------------------------------
+1. with docker: initially created Dockerfile as a folder instead of a file, so ended up getting issues duirng Docker build:failed to read dockerfile: read
+Sol: created Dockerfile, put in the parameters & started build again
+
+2. Bind for 0.0.0.0:6379 failed: port is already allocated
+
+👉 Meaning:
+Port 6379 (Redis) is already being used on your system. As redis service was running in the Docker desktop app with same port usage and hence conflict.
+Sol: Stopped the redis service on Docker desktop and started build again
+
+
+3. api-1 | ModuleNotFoundError: No module named 'redis'
+👉 Meaning:
+
+Your Docker container does NOT have the redis package installed
+Sol:it was installed on the localhost but the requirement.txt was not updated after redis addtion.
+Once added in requirement.txt and after successful docker build, the https docs opened successfully

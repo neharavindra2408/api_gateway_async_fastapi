@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.log
+.DS_Store
+stocks_api_key.png
+weather_api_key.png
+prep.txt
