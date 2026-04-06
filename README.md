@@ -1,19 +1,36 @@
 # Async API Gateway (FastAPI)
 
+## 📌 Overview
+This project is a production-style async API Gateway built using FastAPI. It aggregates data from multiple third-party APIs (weather, news, stocks) and returns a unified response.
+
 ## 🚀 Features
-- Async API aggregation
-- Parallel calls using asyncio
-- Redis caching
-- Rate limiting
-- Circuit breaker
-- Fault tolerance
+- Async API calls using `asyncio.gather`
+- Aggregation of multiple external APIs
+- Redis caching with TTL
+- Rate limiting using Redis
+- Circuit breaker for fault tolerance
+- JWT-based authentication
+- Dockerized deployment
 
 ## 🧰 Tech Stack
 - FastAPI
-- asyncio
-- httpx
+- Python (asyncio, httpx)
 - Redis
-- Docker
+- Docker & Docker Compose
+- JWT Authentication (OAuth2)
+
+---
+
+## 🧠 Architecture
+Client → FastAPI → Redis → External APIs
+
+---
+
+## ▶️ Run Locally
+
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --reload
 
 ## 📊 Architecture
 Client → FastAPI → Redis → External APIs
